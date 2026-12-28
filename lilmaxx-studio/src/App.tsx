@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Play, Square, Disc3, Sliders, Mic, Piano, Home } from "lucide-react";
+import BeatMaker from "./BeatMaker";
 
 type Tab = "home" | "beat" | "piano" | "vocals" | "mixer";
 
@@ -35,7 +36,7 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="flex gap-1 px-4 py-2 border-b border-zinc-800 bg-zinc-900/60 text-sm">
+      <nav className="flex gap-1 px-4 py-2 border-b border-zinc-800 bg-zinc-900/60 text-sm overflow-x-auto">
         {(
           [
             ["home", "Home", Home],
@@ -48,7 +49,7 @@ export default function App() {
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded whitespace-nowrap ${
               tab === id ? "bg-zinc-800 text-white" : "text-zinc-400 hover:text-zinc-200"
             }`}
           >
@@ -58,12 +59,18 @@ export default function App() {
         ))}
       </nav>
 
-      <main className="flex-1 p-6">
-        <div className="max-w-4xl mx-auto rounded-xl border border-zinc-800 bg-zinc-900/50 p-6">
-          <h1 className="text-lg font-semibold capitalize">{tab}</h1>
-          <p className="text-sm text-zinc-400 mt-1">
-            {playing ? `Playing at ${bpm} BPM` : `Ready at ${bpm} BPM`} — Web Audio engine ready to wire.
-          </p>
+      <main className="flex-1 p-4 sm:p-6">
+        <div className="max-w-4xl mx-auto rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-6">
+          {tab === "beat" ? (
+            <BeatMaker bpm={bpm} playing={playing} />
+          ) : (
+            <>
+              <h1 className="text-lg font-semibold capitalize">{tab}</h1>
+              <p className="text-sm text-zinc-400 mt-1">
+                {playing ? `Playing at ${bpm} BPM` : `Ready at ${bpm} BPM`} — module coming next.
+              </p>
+            </>
+          )}
         </div>
       </main>
     </div>
